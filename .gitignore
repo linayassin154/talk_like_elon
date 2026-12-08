@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Talk Like Elon: keep these out of the repo ---
+# model files are served from Hugging Face, never from GitHub
+*.gguf
+*.safetensors
+outputs/
+lora_model/
+# raw data stays outside the repo (only data/elon_qa.json is committed)
+raw_transcripts/
+scraper_work/
+handoff/
+*.zip
