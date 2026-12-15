@@ -1,5 +1,5 @@
 // API settings: change the URL here if Codespaces changes.
-const API_URL = "https://ominous-memory-97vq7qr4x46939v4g-8000.app.github.dev";
+const API_URL = "https://laughing-potato-5vgpv5v9w9pv2vxgq-8000.app.github.dev";
 // Use "mock", "mock422", "mockError", or "live".
 const MODE = "live";
 const TIMEOUT = 300000;
