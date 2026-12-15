@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talk Like Elon</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav><strong>✦ TALK LIKE ELON</strong><span id="modeLabel">Live API mode</span></nav>
+    <header class="hero">
+      <div class="hero-text">
+      <h1>Talk like Elon.<br><span>Explore the future.</span></h1>
+      <p>Ask our fine-tuned language model about space, technology and innovation.</p>
+      </div>
+      <figure class="portrait">
+        <img src="elon.webp" alt="Elon Musk" onerror="this.hidden=true; this.parentElement.classList.add('photo-unavailable')">
+        <figcaption>Elon Musk</figcaption>
+      </figure>
+    </header>
+    <section class="panel question-panel">
+      <form id="chatForm">
+        <div class="heading"><label for="question">Your question</label><small id="count">0 / 2000</small></div>
+        <textarea id="question" maxlength="2000" rows="4" required placeholder="What would you like to ask?"></textarea>
+        <div class="suggestions" aria-label="Suggested questions">
+          <p class="suggestions-title">Need inspiration? <span>Choose a suggested question</span></p>
+          <button type="button" class="suggestion">What do you think about Mars?</button>
+          <button type="button" class="suggestion">What is the future of AI?</button>
+          <button type="button" class="suggestion">Why does Tesla use cameras?</button>
+        </div>
+        <details open>
+          <summary>Advanced settings</summary>
+          <div class="settings">
+            <div><label for="tokens">Max new tokens: <output id="tokenValue">256</output></label>
+            <input id="tokens" type="range" min="1" max="512" value="256"><small>Maximum number of generated tokens.</small></div>
+            <div><label for="temperature">Temperature: <output id="tempValue">0.7</output></label>
+            <input id="temperature" type="range" min="0" max="1.5" step="0.1" value="0.7"><small>Higher values allow more varied answers.</small></div>
+          </div>
+        </details>
+        <div class="actions"><button id="submitButton" type="submit">Generate answer →</button><button id="clearButton" type="button" class="secondary">Clear</button></div>
+      </form>
+      <p id="status" role="status"></p>
+      <div id="error" role="alert" hidden></div>
+    </section>
+    <section class="panel answer-panel" aria-live="polite">
+      <div class="heading"><h2>Generated answer</h2><button id="copyButton" class="secondary" hidden>Copy</button></div>
+      <p id="empty">Your answer will appear here.</p>
+      <article id="result" hidden><p id="answer"></p><p id="latency"></p></article>
+    </section>
+    <footer>Educational simulation. Generated answers are not actual statements by Elon Musk.</footer>
+  </main>
+</body>
+</html>
