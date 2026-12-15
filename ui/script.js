@@ -1,5 +1,12 @@
-// API settings: change the URL here if Codespaces changes.
-const API_URL = "https://ominous-memory-97vq7qr4x46939v4g-8000.app.github.dev";
+// HOW TO RUN: 1) In the repo root run: uvicorn app.main:app --host 0.0.0.0 --port 8000
+// 2) In the Ports tab set ports 8000 and 5500 to Public. 3) Open ui/index.html with Live Server (port 5500).
+// The API address is detected automatically in Codespaces; set API_URL_OVERRIDE below to force one.
+const API_URL_OVERRIDE = "";
+const API_URL = API_URL_OVERRIDE || (
+  location.hostname.endsWith(".app.github.dev")
+    ? location.origin.replace(/-\d+\.app\.github\.dev$/, "-8000.app.github.dev")
+    : "http://localhost:8000"
+);
 // Use "mock", "mock422", "mockError", or "live".
 const MODE = "live";
 const TIMEOUT = 300000;
